@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Web2 Post-Quantum Readiness Tracker",
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-06",
   "schema_version": 1,
   "description": "Independent tracker of post-quantum cryptography research and deployment across major technology companies, mapped to the web2 cryptographic lifecycle.",
   "selection": "Companies chosen for the scale of the traffic, devices, keys or payments they secure, across nine segments. A company appears only in layers where public evidence exists or where an explicit gap is notable.",
@@ -10,6 +10,11 @@
    "url": "https://0xlucasliao-g.github.io/pqc-status/"
   },
   "context": [
+   {
+    "date": "2026-12-04",
+    "text": "Microsoft Edge matches Chrome: P-256 CA distrust by 15 Mar 2027 and MTC support in early 2027; Google Trust Services plans an MTC test endpoint in Jan 2027 and ML-DSA ACME account keys from 7 Dec.",
+    "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+   },
    {
     "date": "2026-12-03",
     "text": "Chrome will stop trusting ECDSA P-256 CA keys from 15 Mar 2027 and says MTCs will be available 'very early next year'; Mozilla, Let's Encrypt, Cloudflare and Akamai published accelerated PQ plans the same day.",
@@ -401,7 +406,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "firefox",
@@ -422,15 +427,20 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "edge",
    "name": "Microsoft Edge",
    "segment": "browsers",
-   "summary": "Chromium-based: X25519MLKEM768 on by default since Edge 131 on desktop and Android; on iOS Edge uses the iOS network stack. No public PQ certificates yet.",
-   "roadmap": "Follows Chromium (MTCs)",
+   "summary": "Chromium-based: X25519MLKEM768 on by default since Edge 131 on desktop and Android; on iOS Edge uses the iOS network stack. No public PQ certificates yet; MTC support targeted for early 2027 and ECDSA P-256 CA distrust by 15 Mar 2027.",
+   "roadmap": "MTCs in early 2027; P-256 CA distrust by 15 Mar 2027",
    "headline": [
+    {
+     "label": "PQ certificate changes in Edge (Dec 2026)",
+     "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+     "status": "Plan"
+    },
     {
      "label": "Edge 131 changelog (ML-KEM)",
      "url": "https://tweakers.net/downloads/70612/microsoft-edge-1310290348.html",
@@ -443,7 +453,7 @@
     }
    ],
    "probe_hosts": [],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "apple",
@@ -472,7 +482,7 @@
     "www.apple.com",
     "www.icloud.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "aws",
@@ -501,7 +511,7 @@
     "kms.us-east-1.amazonaws.com",
     "aws.amazon.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "gcp",
@@ -519,13 +529,18 @@
      "label": "Cloud KMS PQ signatures",
      "url": "https://cloud.google.com/blog/products/identity-security/future-proofing-data-integrity-quantum-safe-digital-signatures-in-cloud-kms",
      "status": "GA"
+    },
+    {
+     "label": "GTS MTC test endpoint Jan 2027",
+     "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults",
+     "status": "Plan"
     }
    ],
    "probe_hosts": [
     "www.googleapis.com",
     "cloud.google.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "azure",
@@ -549,7 +564,7 @@
     "management.azure.com",
     "azure.microsoft.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "oracle",
@@ -573,7 +588,7 @@
     "www.oracle.com",
     "cloud.oracle.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "ibm",
@@ -597,7 +612,7 @@
     "www.ibm.com",
     "cloud.ibm.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "alibaba",
@@ -620,7 +635,7 @@
    "probe_hosts": [
     "www.alibabacloud.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "cloudflare",
@@ -643,7 +658,7 @@
    "probe_hosts": [
     "www.cloudflare.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "akamai",
@@ -666,7 +681,7 @@
    "probe_hosts": [
     "www.akamai.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "fastly",
@@ -684,7 +699,7 @@
    "probe_hosts": [
     "www.fastly.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "windows",
@@ -712,7 +727,7 @@
    "probe_hosts": [
     "www.microsoft.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "android",
@@ -735,7 +750,7 @@
    "probe_hosts": [
     "developer.android.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "samsung",
@@ -758,7 +773,7 @@
    "probe_hosts": [
     "www.samsung.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "openssl",
@@ -787,7 +802,7 @@
     "www.openssl.org",
     "www.openssh.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "signal",
@@ -810,7 +825,7 @@
    "probe_hosts": [
     "signal.org"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "meta",
@@ -829,7 +844,7 @@
     "www.whatsapp.com",
     "www.facebook.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "zoom",
@@ -852,7 +867,7 @@
    "probe_hosts": [
     "zoom.us"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "letsencrypt",
@@ -876,7 +891,7 @@
     "acme-v02.api.letsencrypt.org",
     "letsencrypt.org"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "digicert",
@@ -894,7 +909,7 @@
    "probe_hosts": [
     "www.digicert.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "sectigo",
@@ -912,7 +927,7 @@
    "probe_hosts": [
     "www.sectigo.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "okta",
@@ -936,7 +951,7 @@
     "www.okta.com",
     "login.okta.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "thales",
@@ -954,7 +969,7 @@
    "probe_hosts": [
     "cpl.thalesgroup.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "entrust",
@@ -972,7 +987,7 @@
    "probe_hosts": [
     "www.entrust.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "utimaco",
@@ -990,7 +1005,7 @@
    "probe_hosts": [
     "utimaco.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "visa",
@@ -1014,7 +1029,7 @@
     "www.visa.com",
     "developer.visa.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "mastercard",
@@ -1033,7 +1048,7 @@
     "www.mastercard.com",
     "developer.mastercard.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "paypal",
@@ -1052,7 +1067,7 @@
     "www.paypal.com",
     "api-m.paypal.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "stripe",
@@ -1072,7 +1087,7 @@
     "dashboard.stripe.com",
     "checkout.stripe.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "swift",
@@ -1095,7 +1110,7 @@
    "probe_hosts": [
     "www.swift.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "intel",
@@ -1113,7 +1128,7 @@
    "probe_hosts": [
     "www.intel.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "nxp",
@@ -1136,7 +1151,7 @@
    "probe_hosts": [
     "www.nxp.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "id": "infineon",
@@ -1159,7 +1174,7 @@
    "probe_hosts": [
     "www.infineon.com"
    ],
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   }
  ],
  "rows": [
@@ -1183,7 +1198,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454"
    ],
    "id": "chrome-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "chrome",
@@ -1209,7 +1224,7 @@
     "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
    ],
    "id": "chrome-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "chrome",
@@ -1228,7 +1243,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "chrome-hash",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "firefox",
@@ -1252,7 +1267,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "firefox-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "firefox",
@@ -1275,7 +1290,7 @@
     "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
    ],
    "id": "firefox-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "firefox",
@@ -1294,7 +1309,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "firefox-hash",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "edge",
@@ -1317,7 +1332,7 @@
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "edge-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "edge",
@@ -1329,18 +1344,19 @@
    ],
    "vulnerability": "shor",
    "status": "Proposed",
-   "proposed": "Follows Chromium Merkle Tree Certificates",
+   "proposed": "Merkle Tree Certificates in early 2027 (with Microsoft Trusted Root Program); ECDSA P-256 CA distrust by 15 Mar 2027",
    "solution": "None shipped",
    "pq_algorithms": [
     "mtc"
    ],
-   "notes": "Microsoft's browser post (Dec 2026) covers key exchange only; Edge inherits Chromium's MTC work but has published no own date.",
+   "notes": "Edge blog (4 Dec 2026): working towards MTC support for PQ authentication in early 2027; by 15 Mar 2027 Edge stops trusting certificates chaining to ECDSA P-256 CA keys. Applies to WebView2 too. Not usable yet.",
    "sources": [
+    "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454",
     "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
    ],
    "id": "edge-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "apple",
@@ -1363,7 +1379,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "apple",
@@ -1387,7 +1403,7 @@
     "https://cabforum.org/2026/10/07/2026-10-07-minutes-of-the-s/mime-certificate-working-group/"
    ],
    "id": "apple-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "apple",
@@ -1409,7 +1425,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-e2ee",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "apple",
@@ -1433,7 +1449,7 @@
     "https://developer.apple.com/videos/play/wwdc2025/314/"
    ],
    "id": "apple-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "apple",
@@ -1453,7 +1469,7 @@
     "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
    ],
    "id": "apple-codesign",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1469,13 +1485,14 @@
    "pq_algorithms": [
     "ml-kem"
    ],
-   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM.",
+   "notes": "Customers must update SDK/TLS clients to advertise ML-KEM. AWS (2 Dec 2026): a significant majority of API endpoints already support PQC and it is accelerating completion.",
    "sources": [
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
-    "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html"
+    "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
+    "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/"
    ],
    "id": "aws-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1496,7 +1513,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-2",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1517,7 +1534,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-kex-3",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1539,7 +1556,7 @@
     "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/"
    ],
    "id": "aws-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1562,7 +1579,7 @@
     "https://aws.amazon.com/blogs/security/how-to-create-post-quantum-signatures-using-aws-kms-and-ml-dsa/"
    ],
    "id": "aws-codesign",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1586,7 +1603,7 @@
     "https://aws.amazon.com/blogs/security/how-to-create-post-quantum-signatures-using-aws-kms-and-ml-dsa/"
    ],
    "id": "aws-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1608,7 +1625,7 @@
     "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
    ],
    "id": "aws-vpn",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "aws",
@@ -1628,7 +1645,7 @@
     "https://arxiv.org/abs/quant-ph/9605043"
    ],
    "id": "aws-rest",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "gcp",
@@ -1649,7 +1666,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "gcp",
@@ -1670,7 +1687,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-kex-2",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "gcp",
@@ -1682,19 +1699,21 @@
    ],
    "vulnerability": "shor",
    "status": "Proposed",
-   "proposed": "ML-DSA/SLH-DSA private CA (2027), MTCs from Google Trust Services (2028), PQ IAM (2028)",
+   "proposed": "ML-DSA/SLH-DSA private CA (2027); Google Trust Services MTC test endpoint Jan 2027, production soon after; PQ IAM (2028)",
    "solution": "None GA",
    "pq_algorithms": [
     "ml-dsa",
     "slh-dsa",
     "mtc"
    ],
-   "notes": "Domain 2 target: end of 2028.",
+   "notes": "GTS (3 Dec 2026) accelerated MTCs from the 2028 roadmap target to a Jan 2027 test endpoint, and will revoke P-256 ECDSA intermediates within 90 days. GTS accepts ML-DSA ACME account keys (RFC 9964) in staging now and in production from the week of 7 Dec 2026; issued certificates are unchanged. Domain 2 target: end of 2028.",
    "sources": [
+    "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults",
+    "https://developers.google.com/public-key-infrastructure/updates/december2026-mldsa-account-keys",
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "gcp",
@@ -1716,7 +1735,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-codesign",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "gcp",
@@ -1742,7 +1761,7 @@
     "https://docs.cloud.google.com/kms/docs/release-notes"
    ],
    "id": "gcp-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "gcp",
@@ -1763,7 +1782,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-vpn",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "gcp",
@@ -1786,7 +1805,7 @@
     "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
    ],
    "id": "gcp-rot",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "azure",
@@ -1808,7 +1827,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
    ],
    "id": "azure-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "azure",
@@ -1828,7 +1847,7 @@
     "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/"
    ],
    "id": "azure-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "azure",
@@ -1851,7 +1870,7 @@
     "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/"
    ],
    "id": "azure-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "azure",
@@ -1871,7 +1890,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "azure-kex-2",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "oracle",
@@ -1893,7 +1912,7 @@
     "https://openjdk.org/jeps/527"
    ],
    "id": "oracle-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "oracle",
@@ -1916,7 +1935,7 @@
     "https://blogs.oracle.com/java/post-quantum-cryptography-in-long-term-support-jdk-releases"
    ],
    "id": "oracle-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "oracle",
@@ -1937,7 +1956,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "oracle-kex-2",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "ibm",
@@ -1958,7 +1977,7 @@
     "https://cloud.ibm.com/docs/key-protect?topic=key-protect-quantum-safe-cryptography-tls-introduction"
    ],
    "id": "ibm-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "ibm",
@@ -1983,7 +2002,7 @@
     "https://newsroom.ibm.com/blog-ibm-advances-post-quantum-protections-for-clients"
    ],
    "id": "ibm-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "ibm",
@@ -2006,7 +2025,7 @@
     "https://www.ibm.com/products/cloud/quantum-safe"
    ],
    "id": "ibm-rot",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "alibaba",
@@ -2027,7 +2046,7 @@
     "https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/user-guide/post-quantum-encryption"
    ],
    "id": "alibaba-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "alibaba",
@@ -2051,7 +2070,7 @@
     "https://www.alibabacloud.com/help/en/kms/cloud-hardware-security-module/product-overview/gvsm-post-quantum-cipher-machine-beta"
    ],
    "id": "alibaba-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "cloudflare",
@@ -2073,7 +2092,7 @@
     "https://blog.cloudflare.com/pq-2025/"
    ],
    "id": "cloudflare-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "cloudflare",
@@ -2095,7 +2114,7 @@
     "https://blog.cloudflare.com/pq-2025/"
    ],
    "id": "cloudflare-kex-2",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "cloudflare",
@@ -2119,7 +2138,7 @@
     "https://blog.cloudflare.com/post-quantum-authentication-to-origins/"
    ],
    "id": "cloudflare-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "cloudflare",
@@ -2140,7 +2159,7 @@
     "https://blog.cloudflare.com/project-quantum-leap"
    ],
    "id": "cloudflare-vpn",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "akamai",
@@ -2161,7 +2180,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "akamai",
@@ -2183,7 +2202,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-kex-2",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "akamai",
@@ -2206,7 +2225,7 @@
     "https://www.akamai.com/blog/security/post-quantum-readiness-akamai-deployment"
    ],
    "id": "akamai-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "fastly",
@@ -2227,7 +2246,7 @@
     "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
    ],
    "id": "fastly-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "fastly",
@@ -2247,7 +2266,7 @@
     "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
    ],
    "id": "fastly-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "windows",
@@ -2269,7 +2288,7 @@
     "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389"
    ],
    "id": "windows-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "windows",
@@ -2293,7 +2312,7 @@
     "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093"
    ],
    "id": "windows-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "windows",
@@ -2315,7 +2334,7 @@
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview"
    ],
    "id": "windows-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "windows",
@@ -2337,7 +2356,7 @@
     "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/"
    ],
    "id": "windows-codesign",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "android",
@@ -2360,7 +2379,7 @@
     "https://android.googlesource.com/platform/external/avb/+/refs/heads/android17-release"
    ],
    "id": "android-codesign",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "android",
@@ -2382,7 +2401,7 @@
     "https://github.com/google/conscrypt/releases"
    ],
    "id": "android-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "android",
@@ -2404,7 +2423,7 @@
     "https://android.googlesource.com/platform/external/avb/+/refs/heads/android17-release"
    ],
    "id": "android-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "samsung",
@@ -2426,7 +2445,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rest",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "samsung",
@@ -2448,7 +2467,7 @@
     "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
    ],
    "id": "samsung-rot",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "openssl",
@@ -2470,7 +2489,7 @@
     "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/"
    ],
    "id": "openssl-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "openssl",
@@ -2491,7 +2510,7 @@
     "https://www.openssh.org/pq.html"
    ],
    "id": "openssl-vpn",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "openssl",
@@ -2514,7 +2533,7 @@
     "https://openssl.foundation/news/the-features-of-3-5-hybrid-ml-kem"
    ],
    "id": "openssl-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "openssl",
@@ -2537,7 +2556,7 @@
     "https://docs.kernel.org/7.0/admin-guide/module-signing.html"
    ],
    "id": "openssl-codesign",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "signal",
@@ -2560,7 +2579,7 @@
     "https://signal.org/docs/specifications/pqxdh/"
    ],
    "id": "signal-e2ee",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "signal",
@@ -2579,7 +2598,7 @@
     "https://signal.org/blog/spqr/"
    ],
    "id": "signal-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "meta",
@@ -2599,7 +2618,7 @@
     "https://qdaycountdown.com/is-whatsapp-quantum-safe/"
    ],
    "id": "meta-e2ee",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "meta",
@@ -2620,7 +2639,7 @@
     "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/"
    ],
    "id": "meta-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "zoom",
@@ -2642,7 +2661,7 @@
     "https://news.zoom.com/post-quantum-e2ee/"
    ],
    "id": "zoom-e2ee",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "letsencrypt",
@@ -2666,7 +2685,7 @@
     "https://letsencrypt.org/2026/06/03/pq-certs.html"
    ],
    "id": "letsencrypt-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "letsencrypt",
@@ -2687,7 +2706,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "letsencrypt-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "digicert",
@@ -2710,7 +2729,7 @@
     "https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html"
    ],
    "id": "digicert-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "sectigo",
@@ -2732,7 +2751,7 @@
     "https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pqc-faq"
    ],
    "id": "sectigo-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "okta",
@@ -2755,7 +2774,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "okta-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "okta",
@@ -2776,7 +2795,7 @@
     "https://sec.okta.com/articles/2026/12/Oktas-response-to-the-2-December-joint-statement-on-post-quantum-cryptography/"
    ],
    "id": "okta-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "thales",
@@ -2800,7 +2819,7 @@
     "https://data-protection-updates.gemalto.com/2026/02/05/luna-hsm-v7-9-1-software-firmware-v7-9-2-and-uc-v10-9-2-now-available/"
    ],
    "id": "thales-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "entrust",
@@ -2825,7 +2844,7 @@
     "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program"
    ],
    "id": "entrust-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "utimaco",
@@ -2850,7 +2869,7 @@
     "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect"
    ],
    "id": "utimaco-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "visa",
@@ -2872,7 +2891,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "visa-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "visa",
@@ -2895,7 +2914,7 @@
     "https://www.visa.com.au/about-visa/newsroom/press-releases/the-quantum-unlock-and-five-more-pillars-shaping-payments-in-2026.html"
    ],
    "id": "visa-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "visa",
@@ -2914,7 +2933,7 @@
     "https://www.emvco.com/news-publications/quantum-computing-and-emv-chip-whats-the-threat/"
    ],
    "id": "visa-rest",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "mastercard",
@@ -2936,7 +2955,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "mastercard-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "mastercard",
@@ -2958,7 +2977,7 @@
     "https://www.mastercard.com/global/en/news-and-trends/Insights/2025/post-quantum-cryptography-white-paper.html"
    ],
    "id": "mastercard-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "paypal",
@@ -2980,7 +2999,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "paypal",
@@ -3000,7 +3019,7 @@
     "https://www.finextra.com/newsarticle/44060/hsbc-and-paypal-tackle-quantum-safe-cryptography-in-payments"
    ],
    "id": "paypal-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "stripe",
@@ -3022,7 +3041,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "stripe-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "swift",
@@ -3043,7 +3062,7 @@
     "https://github.com/0xlucasliao-g/pqc-web2-status/blob/main/data/tls-probes.json"
    ],
    "id": "swift-kex",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "swift",
@@ -3064,7 +3083,7 @@
     "https://www.swift.com/interfaces-and-integration/release-79"
    ],
    "id": "swift-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "intel",
@@ -3087,7 +3106,7 @@
     "https://www.intel.com/content/www/us/en/security/post-quantum-cryptography-readiness.html"
    ],
    "id": "intel-rot",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "intel",
@@ -3108,7 +3127,7 @@
     "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115"
    ],
    "id": "intel-certs",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "intel",
@@ -3131,7 +3150,7 @@
     "https://www.intel.com/content/www/us/en/developer/articles/release-notes/cryptography/2026.html"
    ],
    "id": "intel-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "nxp",
@@ -3153,7 +3172,7 @@
     "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SECURING-TOMORROW-PQC-STRATEGY"
    ],
    "id": "nxp-rot",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "infineon",
@@ -3176,7 +3195,7 @@
     "https://www.infineon.com/products/security-smart-card-solutions/optiga-embedded-security-solutions/optiga-tpm"
    ],
    "id": "infineon-rot",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   },
   {
    "company": "infineon",
@@ -3198,7 +3217,7 @@
     "https://www.infineon.com/technology/post-quantum-cryptography"
    ],
    "id": "infineon-kms",
-   "last_checked": "2026-12-05"
+   "last_checked": "2026-12-06"
   }
  ],
  "standards": [
@@ -3307,6 +3326,14 @@
    "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
   },
   {
+   "date": "2026-12-04",
+   "body": "CSA Singapore",
+   "title": "Advisory AD-2026-020",
+   "text": "Recent lattice research is not a practical threat to ML-KEM/ML-DSA; migration timelines unchanged (CII by end-2031, others encouraged by 2035), finish earlier where feasible.",
+   "kind": "statement",
+   "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
+  },
+  {
    "date": "2027-01-01",
    "body": "CNSSP 15 / NSA",
    "title": "CNSA 2.0 for new NSS acquisitions",
@@ -3316,9 +3343,9 @@
   },
   {
    "date": "2027-03-15",
-   "body": "Google Chrome",
+   "body": "Google Chrome / Microsoft Edge",
    "title": "ECDSA P-256 CA distrust",
-   "text": "Chrome stops trusting certificates that chain to ECDSA P-256 CA keys.",
+   "text": "Chrome and Edge stop trusting certificates that chain to ECDSA P-256 CA keys (Edge: \"by\" 15 Mar 2027, incl. WebView2).",
    "kind": "deadline",
    "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
   },
