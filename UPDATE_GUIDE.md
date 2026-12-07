@@ -7,6 +7,7 @@ Written for a fresh automated run with no memory of earlier runs. The dashboard 
 | `data/pqc-web2.json` | Source of truth: layers, statuses/tiers, segments, algorithms, companies, rows (one per company × component), standards timeline, `meta.context` ("Why now") |
 | `data/tls-probes.json` | Output of `tools/probe_tls.py` (live hybrid ML-KEM handshake test of each company's `probe_hosts`) |
 | `data/changelog.json` | One entry per meaningful change: `{date, company, type, summary, url}` |
+| `data/latest-update.json` | Copy for the "Latest Update" banner at the top of the site |
 | `tools/validate.py` | Schema/reference checks; `--links` also GETs every URL |
 | `tools/probe_tls.py` | TLS probe; needs the OpenSSL >= 3.5 CLI |
 
@@ -21,9 +22,30 @@ Repo: https://github.com/0xlucasliao-g/pqc-web2-status (push as `0xlucasliao-g`;
 5. **Standards / context:** add new standards, statements or deadlines to `standards[]` (`kind`: published | statement | deadline | draft). Keep `meta.context` to the 4–6 most important recent events, newest first.
 6. **Changelog:** add entries to `data/changelog.json`. `type` is one of `status-change`, `plan`, `implementation`, `statement`, `standard`, `probe`, `correction`, `initial`. `company` is a company id or `all`.
 7. Set `meta.last_updated` to today.
-8. `python3 tools/validate.py` must print `OK`. Run `python3 tools/validate.py --links` too; replace any 404/410 links. 401/403/429/503 are usually bot protection: confirm with `curl -A "Mozilla/5.0" -L <url>`; keep the link if the page exists.
-9. Commit and push: `git add -A && git commit -m "data: YYYY-MM-DD daily scan (<short list>)" && git push`. If nothing changed except probe timestamps and `last_checked`, still commit (it records that the scan ran).
-10. Pages redeploys automatically from `main`; confirm `curl -sI https://0xlucasliao-g.github.io/pqc-web2-status/` returns 200.
+8. If something substantive changed, rewrite `data/latest-update.json` (see **Latest Update banner** below). If nothing changed, leave the previous banner alone.
+9. `python3 tools/validate.py` must print `OK`. Run `python3 tools/validate.py --links` too; replace any 404/410 links. 401/403/429/503 are usually bot protection: confirm with `curl -A "Mozilla/5.0" -L <url>`; keep the link if the page exists.
+10. Commit and push: `git add -A && git commit -m "data: YYYY-MM-DD daily scan (<short list>)" && git push`. If nothing changed except probe timestamps and `last_checked`, still commit (it records that the scan ran).
+11. Pages redeploys automatically from `main`; confirm `curl -sI https://0xlucasliao-g.github.io/pqc-web2-status/` returns 200.
+
+## Latest Update banner
+
+The site shows a "Latest Update" banner at the top, rendered from `data/latest-update.json`:
+
+```json
+{"date":"2026-12-07","label":"7 Dec 2026","markdown":"..."}
+```
+
+Rewrite this file **only when something substantive changed**, using today's Asia/Singapore date (`date` as YYYY-MM-DD, `label` like `7 Dec 2026`). If the daily scan found nothing new, leave the previous banner as-is (do not bump the date).
+
+Write `markdown` in the same style as the daily summary:
+
+- a short intro line (TLS probe result, last-checked, whether any status changed), then "Here's what was new:"
+- one bold-labelled item per company or body (`**Microsoft (Windows, Edge):** …`, `**CERT-In (India):** …`)
+- plain full sentences
+- source links set inline on descriptive words (`[advisory CIAD-2026-0063](https://…)`), never bare URLs
+- supported markup only: `**bold**`, `[text](https://url)` links, `` `inline code` ``, `- ` bullet lists, and paragraphs
+
+`tools/validate.py` checks the date format and that every markdown link is `https`.
 
 ## Status rules (keep these strict)
 

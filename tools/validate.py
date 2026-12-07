@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/pqc-web2.json, data/changelog.json and data/tls-probes.json (no dependencies).
+"""Validate data/pqc-web2.json, data/changelog.json, data/tls-probes.json and data/latest-update.json (no dependencies).
 Usage: python3 tools/validate.py            # structure + reference checks
        python3 tools/validate.py --links    # also GET every URL (403/429 usually = bot protection)
 """
@@ -83,8 +83,28 @@ if probes:
     for p in probes.get("results", []):
         if p.get("company") not in comps: err(f"probe: unknown company {p.get('company')}")
 
+try:
+    latest = json.load(open(f"{ROOT}/data/latest-update.json"))
+except FileNotFoundError:
+    latest = None
+    err("missing data/latest-update.json")
+except json.JSONDecodeError as e:
+    latest = None
+    err(f"latest-update.json: invalid JSON ({e})")
+if latest is not None:
+    if not is_date(latest.get("date")): err("latest-update: date must be YYYY-MM-DD")
+    if not isinstance(latest.get("label"), str) or not latest.get("label").strip():
+        err("latest-update: label required")
+    if not isinstance(latest.get("markdown"), str) or not latest.get("markdown").strip():
+        err("latest-update: markdown required")
+    else:
+        for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", latest["markdown"]):
+            url = m.group(2)
+            if not (isinstance(url, str) and re.match(r"^https://", url)):
+                err(f"latest-update: link must be https: {url}")
+
 if "--links" in sys.argv:
-    urls = sorted(set(re.findall(r'https?://[^"\s]+', json.dumps(d) + json.dumps(cl))))
+    urls = sorted(set(re.findall(r'https?://[^"\s]+', json.dumps(d) + json.dumps(cl) + json.dumps(latest or {}))))
     def check(u):
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) pqc-web2-linkcheck", "Accept": "text/html,application/pdf,*/*"})
@@ -98,6 +118,6 @@ if "--links" in sys.argv:
 
 for w in warns: print("WARN ", w)
 for e in errors: print("ERROR", e)
-print(f"{len(d['companies'])} companies, {len(d['rows'])} rows, {len(d['standards'])} standards, {len(cl.get('entries', []))} changelog entries, {len(probes['results']) if probes else 0} probes")
+print(f"{len(d['companies'])} companies, {len(d['rows'])} rows, {len(d['standards'])} standards, {len(cl.get('entries', []))} changelog entries, {len(probes['results']) if probes else 0} probes, latest-update {latest.get('date') if latest else 'missing'}")
 print("OK" if not errors else f"{len(errors)} error(s)")
 sys.exit(1 if errors else 0)

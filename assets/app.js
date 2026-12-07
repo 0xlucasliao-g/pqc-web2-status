@@ -7,7 +7,7 @@
   var STATUS_COLOR = { "Complete": "#065f46", "Default on": "#16a34a", "Partially deployed": "#65a30d", "Available (opt-in)": "#0891b2", "Testing": "#7c3aed", "Proposed": "#2563eb", "In research": "#f59e0b", "Unknown": "#64748b", "No solution": "#dc2626", "Not required": "#2f6f60" };
   var TIER_ORDER = ["shipped", "available", "announced", "none"];
   var VULN_LABEL = { shor: "Shor-broken", grover: "Grover-weakened", unknown: "Unknown" };
-  var state = { data: null, changelog: null, probes: null, sortKey: null, sortDir: 1, active: null, seg: "", tl: "" };
+  var state = { data: null, changelog: null, probes: null, latest: null, sortKey: null, sortDir: 1, active: null, seg: "", tl: "" };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -39,9 +39,10 @@
     Promise.all([
       fetchJSON("data/pqc-web2.json"),
       fetchJSON("data/changelog.json").catch(function () { return { entries: [] }; }),
-      fetchJSON("data/tls-probes.json").catch(function () { return null; })
+      fetchJSON("data/tls-probes.json").catch(function () { return null; }),
+      fetchJSON("data/latest-update.json").catch(function () { return null; })
     ]).then(function (res) {
-      state.data = res[0]; state.changelog = res[1]; state.probes = res[2];
+      state.data = res[0]; state.changelog = res[1]; state.probes = res[2]; state.latest = res[3];
       index(); renderAll();
     }).catch(function (err) {
       var el = $("#load-error"); el.hidden = false;
@@ -77,11 +78,89 @@
     return '<svg viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
   }
 
+
+  /* ---------- Latest Update banner (data/latest-update.json) ---------- */
+  function renderMarkdown(src) {
+    function inline(s) {
+      var re = /`([^`]+)`|\[([^\]]+)\]\((https:[^)\s]+)\)|\*\*([^*]+)\*\*/g;
+      var out = "", last = 0, m;
+      while ((m = re.exec(s))) {
+        out += esc(s.slice(last, m.index));
+        if (m[1] != null) {
+          out += "<code>" + esc(m[1]) + "</code>";
+        } else if (m[2] != null) {
+          var u = typeof m[3] === "string" && /^https:\/\//i.test(m[3]) ? m[3] : null;
+          out += u
+            ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(m[2]) + "</a>"
+            : esc(m[0]);
+        } else {
+          out += "<strong>" + esc(m[4]) + "</strong>";
+        }
+        last = re.lastIndex;
+      }
+      return out + esc(s.slice(last));
+    }
+    var lines = String(src == null ? "" : src).replace(/\r\n/g, "\n").split("\n");
+    var html = [], i = 0;
+    while (i < lines.length) {
+      if (lines[i].trim() === "") { i++; continue; }
+      if (/^-\s/.test(lines[i])) {
+        var items = [];
+        while (i < lines.length && /^-\s/.test(lines[i])) {
+          items.push("<li>" + inline(lines[i].replace(/^-\s/, "")) + "</li>");
+          i++;
+        }
+        html.push("<ul>" + items.join("") + "</ul>");
+        continue;
+      }
+      var para = [];
+      while (i < lines.length && lines[i].trim() !== "" && !/^-\s/.test(lines[i])) {
+        para.push(lines[i]);
+        i++;
+      }
+      html.push("<p>" + inline(para.join(" ")) + "</p>");
+    }
+    return html.join("");
+  }
+
+  function renderLatest() {
+    var el = $("#latest-update");
+    if (!el) return;
+    var u = state.latest;
+    if (!u || typeof u.markdown !== "string" || !u.markdown.trim()) {
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    var label = u.label || u.date || "";
+    var dt = typeof u.date === "string" ? u.date : "";
+    el.hidden = false;
+    el.innerHTML =
+      '<aside class="latest" aria-labelledby="latest-kicker">' +
+        '<div class="latest-head">' +
+          '<span class="latest-kicker" id="latest-kicker">Latest Update</span>' +
+          (label ? '<time class="latest-date"' + (dt ? ' datetime="' + esc(dt) + '"' : "") + ">" + esc(label) + "</time>" : "") +
+        "</div>" +
+        '<div class="latest-body" id="latest-body">' + renderMarkdown(u.markdown) + "</div>" +
+        '<button type="button" class="latest-more" id="latest-more" aria-expanded="false" aria-controls="latest-body">Show more</button>' +
+      "</aside>";
+    var btn = $("#latest-more");
+    var box = el.querySelector(".latest");
+    if (btn && box) {
+      btn.addEventListener("click", function () {
+        var open = box.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Show less" : "Show more";
+      });
+    }
+  }
+
   function renderAll() {
     var d = state.data;
     $("#last-updated").innerHTML = "Data updated <strong>" + esc(d.meta.last_updated) + "</strong>";
     $("#hero-scope").textContent = d.companies.length + " companies · " + d.segments.length + " segments · " + d.rows.length + " components";
     $$("[data-icon]").forEach(function (el) { el.innerHTML = icon(el.dataset.icon, 20); });
+    renderLatest();
     renderSummary(); renderSegChips(); renderCompanyCards(); renderTiers(); renderLegend(); renderHeatmap();
     renderTimeline(); setupFilters(); renderTable(); renderTabs(); renderProbes(); renderAlgorithms(); renderChangelog(); renderMethodology();
     setupChrome(); applyHash();

@@ -9,7 +9,7 @@ Each component records the quantum-vulnerable primitive, what is proposed, what 
 ## Layout
 
 - `index.html`, `assets/app.js`, `assets/styles.css`: static dashboard, no build step, no dependencies.
-- `data/pqc-web2.json`: source of truth. `data/changelog.json`: change log. `data/tls-probes.json`: probe output.
+- `data/pqc-web2.json`: source of truth. `data/changelog.json`: change log. `data/tls-probes.json`: probe output. `data/latest-update.json`: Latest Update banner copy.
 - `tools/validate.py`: schema checks (`--links` checks every URL). `tools/probe_tls.py`: TLS probe (OpenSSL >= 3.5).
 - `UPDATE_GUIDE.md`: the daily update procedure.
 
