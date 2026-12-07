@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-06T01:19Z",
+ "probed_at": "2026-12-07T01:13Z",
  "tool": "tools/probe_tls.py (OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026))",
  "method": "Handshake offering only X25519MLKEM768 (support test) plus one offering X25519MLKEM768:X25519:P-256 (default pick).",
  "results": [
@@ -267,7 +267,7 @@
    "host": "developer.mastercard.com",
    "pq_supported": false,
    "negotiated_when_offered_with_classical": null,
-   "error": "handshake failed"
+   "error": "alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40"
   },
   {
    "company": "paypal",
